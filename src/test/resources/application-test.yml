@@ -1,0 +1,56 @@
+server:
+  port: 0 # Porta aleatória para testes
+
+spring:
+  application:
+    name: ReVeste-API-Test
+  
+  # Database Configuration para testes (H2 em memória)
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # JPA Configuration para testes
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false # Desabilitado para não poluir logs de teste
+    properties:
+      hibernate:
+        format_sql: false
+  
+  # H2 Console desabilitado em testes
+  h2:
+    console:
+      enabled: false
+
+# JWT Configuration para testes
+jwt:
+  secret: testSecretKey123456789012345678901234567890
+  expiration: 3600000 # 1 hora para testes
+
+# Logging Configuration para testes
+logging:
+  level:
+    com.reveste.api: WARN
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+    org.springframework.web: WARN
+    org.springframework.test: WARN
+
+# Actuator desabilitado em testes
+management:
+  endpoints:
+    enabled-by-default: false
+
+# SpringDoc desabilitado em testes
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+

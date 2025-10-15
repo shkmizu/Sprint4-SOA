@@ -1,0 +1,4 @@
+com\reveste\api\integration\AuthControllerIntegrationTest.class
+com\reveste\api\unit\AuthServiceTest.class
+com\reveste\api\ReVesteApiApplicationTests.class
+com\reveste\api\unit\UserServiceTest.class

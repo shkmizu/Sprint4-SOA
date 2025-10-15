@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: com.reveste.api.unit.UserServiceTest
+-------------------------------------------------------------------------------
+Tests run: 14, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.115 s <<< FAILURE! -- in com.reveste.api.unit.UserServiceTest
+com.reveste.api.unit.UserServiceTest.shouldChangePasswordSuccessfully -- Time elapsed: 0.026 s <<< FAILURE!
+Wanted but not invoked:
+passwordEncoder.matches(
+    "currentPassword",
+    "newEncodedPassword"
+);
+-> at com.reveste.api.unit.UserServiceTest.shouldChangePasswordSuccessfully(UserServiceTest.java:232)
+
+However, there were exactly 2 interactions with this mock:
+passwordEncoder.matches(
+    "currentPassword",
+    "encodedPassword"
+);
+-> at com.reveste.api.service.UserService.changePassword(UserService.java:144)
+
+passwordEncoder.encode("newPassword");
+-> at com.reveste.api.service.UserService.changePassword(UserService.java:154)
+
+
+	at com.reveste.api.unit.UserServiceTest.shouldChangePasswordSuccessfully(UserServiceTest.java:232)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
